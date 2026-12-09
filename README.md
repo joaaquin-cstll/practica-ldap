@@ -231,3 +231,5 @@ the credentials required.</p>
 ```
 
 ![Pruebas de acceso HTTP a /privado/ con curl](capturas/05_apache_curl_privado.png)
+![Pruebas de acceso HTTP a /privado/ con jdoe](capturas/acceso-valido-jdoe.png)
+
