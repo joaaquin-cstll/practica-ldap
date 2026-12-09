@@ -17,9 +17,10 @@ options {
 
     listen-on { any; };
     allow-query { any; };
+    allow-recursion { any; };
     recursion yes;
 
-    dnssec-validation auto;
+    dnssec-validation no;
 };
 EOF
 
@@ -69,5 +70,5 @@ named-checkconf
 named-checkzone joaquin.test /etc/bind/db.joaquin.test
 named-checkzone 57.168.192.in-addr.arpa /etc/bind/db.192.168.57
 
-systemctl restart bind9
-systemctl enable bind9
+systemctl restart named
+systemctl enable named

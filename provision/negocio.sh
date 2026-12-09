@@ -3,6 +3,9 @@ set -euo pipefail
 
 export DEBIAN_FRONTEND=noninteractive
 
+apt-get update
+apt-get install -y apache2 curl ldap-utils
+
 # Configurar cliente DNS para usar dns.joaquin.test (192.168.57.5)
 if ! grep -q "192.168.57.5" /etc/dhcp/dhclient.conf 2>/dev/null; then
   echo 'prepend domain-name-servers 192.168.57.5;' >> /etc/dhcp/dhclient.conf
@@ -13,9 +16,6 @@ cat <<'EOF' > /etc/resolv.conf
 search joaquin.test
 nameserver 192.168.57.5
 EOF
-
-apt-get update
-apt-get install -y apache2 curl ldap-utils
 
 # Crear recurso protegido
 install -d /var/www/html/privado
