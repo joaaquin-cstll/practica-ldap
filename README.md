@@ -84,7 +84,13 @@ o: Empresa S.A.
 dc: joaquin
 ```
 
-### 4.2. Autenticación del usuario de prueba (`ldapwhoami`)
+![Verificación de estructura base en OpenLDAP](capturas/01_estructura_base_ldapsearch.png)
+
+### 4.2. Carga de ficheros LDIF y generación de contraseñas
+
+![Carga de ficheros LDIF y hash con slappasswd](capturas/02_carga_ldif_y_slappasswd.png)
+
+### 4.3. Autenticación del usuario de prueba (`ldapwhoami`) y cuenta `ldap-reader`
 
 **Credenciales válidas (`jdoe`):**
 ```bash
@@ -102,7 +108,9 @@ ldapwhoami -x -D "uid=jdoe,ou=Usuarios,dc=joaquin,dc=test" -W
 ldap_bind: Invalid credentials (49)
 ```
 
-### 4.3. Consulta `ldapsearch` sobre el árbol completo (`dc=joaquin,dc=test`)
+![Comprobación con ldapwhoami y ldap-reader](capturas/03_ldapwhoami_y_reader.png)
+
+### 4.4. Consulta `ldapsearch` sobre el árbol completo (`dc=joaquin,dc=test`)
 
 ```bash
 ldapsearch -x -D "cn=admin,dc=joaquin,dc=test" -W -b "dc=joaquin,dc=test"
@@ -173,7 +181,9 @@ result: 0 Success
 # numEntries: 6
 ```
 
-### 4.4. Pruebas de acceso HTTP a `/privado/` en Apache
+![Consulta ldapsearch sobre el árbol completo](capturas/04_ldapsearch_arbol_completo.png)
+
+### 4.5. Pruebas de acceso HTTP a `/privado/` en Apache
 
 **Acceso autorizado (`jdoe` con contraseña válida):**
 ```bash
@@ -219,3 +229,5 @@ the credentials required.</p>
 <address>Apache/2.4.71 (Debian) Server at 192.168.57.7 Port 80</address>
 </body></html>
 ```
+
+![Pruebas de acceso HTTP a /privado/ con curl](capturas/05_apache_curl_privado.png)
